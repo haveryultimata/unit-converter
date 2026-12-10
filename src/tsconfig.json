@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": [
+      "ES2020",
+      "DOM"
+    ],
+    "types": [],
+    "rootDir": ".",
+    "outDir": "../dist"
+  },
+  "include": [
+    "./app.ts",
+    "./converter.ts"
+  ]
+}
