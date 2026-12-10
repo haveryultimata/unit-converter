@@ -1,0 +1,23 @@
+{
+  "name": "unit-converter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "preview": "npm run build && node scripts/dev.ts --preview",
+    "typecheck": "tsc -p src --noEmit && tsc -p src/sw --noEmit && tsc -p .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "node scripts/site.ts clean && tsc -p src && tsc -p src/sw && node scripts/site.ts copy",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
