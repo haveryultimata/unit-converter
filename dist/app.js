@@ -1,5 +1,5 @@
 import { CATEGORY_IDS, UNIT_CATEGORIES, convertValue, evaluateExpression, formatNumber, isCategoryId, } from "./converter.js";
-const FIELD_IDS = ["first", "second"];
+import { FIELD_IDS, otherFieldOf, swapFields } from "./state.js";
 // ---- Page elements ----
 function getElement(id, type) {
     const element = document.getElementById(id);
@@ -10,6 +10,7 @@ function getElement(id, type) {
 const elements = {
     tabs: getElement("tabs", HTMLElement),
     keypad: getElement("keypad", HTMLElement),
+    swapButton: getElement("swap-button", HTMLButtonElement),
     fields: {
         first: {
             input: getElement("first-value", HTMLInputElement),
@@ -29,9 +30,6 @@ const state = {
     expression: "1",
 };
 let lastFocusedField = "first"; // keypad presses go into this field
-function otherFieldOf(field) {
-    return field === "first" ? "second" : "first";
-}
 // ---- Rendering ----
 function renderTabs() {
     elements.tabs.innerHTML = CATEGORY_IDS.map((category) => {
@@ -89,6 +87,17 @@ for (const field of FIELD_IDS) {
         updateResults();
     });
 }
+// The swap button flips the two boxes: the bottom unit and value move to the top, and the top ones move to the bottom.
+elements.swapButton.addEventListener("pointerdown", (event) => event.preventDefault()); // keep the cursor where it is
+elements.swapButton.addEventListener("click", () => {
+    Object.assign(state, swapFields(state));
+    lastFocusedField = otherFieldOf(lastFocusedField); // the keypad keeps typing into the same text, which has moved
+    elements.swapButton.classList.toggle("swap-button--flipped");
+    for (const field of FIELD_IDS) {
+        fillUnitSelect(elements.fields[field].unitSelect, state.units[field]);
+    }
+    updateResults(true);
+});
 // Keep the cursor in the input when a keypad button is pressed.
 elements.keypad.addEventListener("pointerdown", (event) => event.preventDefault());
 elements.keypad.addEventListener("click", (event) => {
