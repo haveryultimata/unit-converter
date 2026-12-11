@@ -5,20 +5,8 @@ import {
   evaluateExpression,
   formatNumber,
   isCategoryId,
-  type CategoryId,
 } from "./converter.ts";
-
-type FieldId = "first" | "second";
-const FIELD_IDS: readonly FieldId[] = ["first", "second"];
-
-interface AppState {
-  category: CategoryId;
-  units: Record<FieldId, string>;
-  /** The field the person is typing in; the other one shows the result. */
-  activeField: FieldId;
-  /** The text in the active field. */
-  expression: string;
-}
+import { FIELD_IDS, otherFieldOf, swapFields, type AppState, type FieldId } from "./state.ts";
 
 interface FieldElements {
   input: HTMLInputElement;
@@ -36,6 +24,7 @@ function getElement<T extends HTMLElement>(id: string, type: new () => T): T {
 const elements = {
   tabs: getElement("tabs", HTMLElement),
   keypad: getElement("keypad", HTMLElement),
+  swapButton: getElement("swap-button", HTMLButtonElement),
   fields: {
     first: {
       input: getElement("first-value", HTMLInputElement),
@@ -58,10 +47,6 @@ const state: AppState = {
 };
 
 let lastFocusedField: FieldId = "first"; // keypad presses go into this field
-
-function otherFieldOf(field: FieldId): FieldId {
-  return field === "first" ? "second" : "first";
-}
 
 // ---- Rendering ----
 
@@ -131,6 +116,18 @@ for (const field of FIELD_IDS) {
     updateResults();
   });
 }
+
+// The swap button flips the two boxes: the bottom unit and value move to the top, and the top ones move to the bottom.
+elements.swapButton.addEventListener("pointerdown", (event) => event.preventDefault()); // keep the cursor where it is
+elements.swapButton.addEventListener("click", () => {
+  Object.assign(state, swapFields(state));
+  lastFocusedField = otherFieldOf(lastFocusedField); // the keypad keeps typing into the same text, which has moved
+  elements.swapButton.classList.toggle("swap-button--flipped");
+  for (const field of FIELD_IDS) {
+    fillUnitSelect(elements.fields[field].unitSelect, state.units[field]);
+  }
+  updateResults(true);
+});
 
 // Keep the cursor in the input when a keypad button is pressed.
 elements.keypad.addEventListener("pointerdown", (event) => event.preventDefault());

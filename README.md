@@ -7,7 +7,8 @@ Built with plain TypeScript, HTML and CSS. There is no framework and no runtime 
 ## Features
 
 - Four categories: **Weight**, **Length**, **Volume**, **Temperature**
-- Type in **either** box and the other one updates, so there is no swap button
+- Type in **either** box and the other one updates
+- A **swap button** between the boxes flips them: the bottom unit and value move to the top, and the top ones move to the bottom
 - A built-in calculator keypad: `+ − × ÷`, brackets, decimals, backspace, clear and `=`
 - Math works inside the boxes, for example `12.5×4+3` or `(3+4)×2`. Use the keypad's `+ − × ÷` and brackets; multiplication and division also accept `*` and `/` if you type from a computer keyboard
 - Opens on metric units first (weight kg to lb, length cm to in, volume mL to fl oz, temperature °C to °F)
@@ -35,10 +36,12 @@ unit-converter/
 │   └── icon-192.png, icon-512.png
 ├── src/               TypeScript source
 │   ├── converter.ts     Units, conversions, math parser, number formatting (no DOM)
-│   ├── app.ts           Page behaviour: tabs, inputs, keypad
+│   ├── state.ts         The app's state and the swap logic (no DOM)
+│   ├── app.ts           Page behaviour: tabs, inputs, keypad, swap button
 │   └── sw/sw.ts         Service worker (offline support)
 ├── tests/
-│   └── converter.test.ts   Vitest unit tests for converter.ts
+│   ├── converter.test.ts   Unit tests for converter.ts
+│   └── state.test.ts       Unit tests for state.ts (the swap logic)
 ├── scripts/
 │   ├── dev.ts         Local dev server with live reload, also serves the finished build
 │   └── site.ts        Build helper (empties dist, copies public/ into it)
@@ -144,13 +147,14 @@ After any change, run `npm run build` and upload `dist/` again. If you add a new
 
 ## Tests
 
-The tests use [Vitest](https://vitest.dev) and cover `converter.ts`:
+The tests use [Vitest](https://vitest.dev) and cover `converter.ts` and `state.ts`:
 
 - the unit data (categories, default units, valid factors)
 - known real-world conversions (1 in = 2.54 cm, 0 °C = 32 °F, and so on)
 - every unit pair converting there and back again
 - valid and invalid math expressions
 - number formatting
+- swapping the two boxes (units trade places, the typed text moves with its box, swapping twice undoes it)
 
 The page code in `app.ts` is not covered by these tests.
 

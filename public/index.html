@@ -17,11 +17,49 @@
 </head>
 <body>
 <main class="app">
-  <h1 class="app__title">Unit converter</h1>
+  <h1 class="app__title">Unit Converter Calculator</h1>
   <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="field"><div class="field__row"><input class="field__input" id="first-value" inputmode="none" autocomplete="off" aria-label="First value"><select class="field__unit" id="first-unit" aria-label="First unit"></select></div></div>
-  <div class="field"><div class="field__row"><input class="field__input" id="second-value" inputmode="none" autocomplete="off" aria-label="Second value"><select class="field__unit" id="second-unit" aria-label="Second unit"></select></div></div>
-  <div class="keypad" id="keypad"><button data-key="clear" class="keypad__key keypad__key--clear" aria-label="Clear">C</button><button data-key="(" class="keypad__key keypad__key--paren">(</button><button data-key=")" class="keypad__key keypad__key--paren">)</button><button data-key="÷" class="keypad__key keypad__key--operator">÷</button><button class="keypad__key" data-key="7">7</button><button class="keypad__key" data-key="8">8</button><button class="keypad__key" data-key="9">9</button><button data-key="×" class="keypad__key keypad__key--operator">×</button><button class="keypad__key" data-key="4">4</button><button class="keypad__key" data-key="5">5</button><button class="keypad__key" data-key="6">6</button><button data-key="−" class="keypad__key keypad__key--operator">−</button><button class="keypad__key" data-key="1">1</button><button class="keypad__key" data-key="2">2</button><button class="keypad__key" data-key="3">3</button><button data-key="+" class="keypad__key keypad__key--operator">+</button><button class="keypad__key" data-key="0">0</button><button class="keypad__key" data-key=".">.</button><button data-key="backspace" class="keypad__key keypad__key--delete" aria-label="Backspace">⌫</button><button data-key="equals" class="keypad__key keypad__key--equals" aria-label="Equals">=</button></div>
+  <div class="fields">
+    <div class="field">
+      <div class="field__row">
+        <input class="field__input" id="first-value" inputmode="none" autocomplete="off" aria-label="First value">
+        <select class="field__unit" id="first-unit" aria-label="First unit"></select>
+      </div>
+    </div>
+    <div class="field">
+      <div class="field__row">
+        <input class="field__input" id="second-value" inputmode="none" autocomplete="off" aria-label="Second value">
+        <select class="field__unit" id="second-unit" aria-label="Second unit"></select>
+      </div>
+    </div>
+    <button class="swap-button" id="swap-button" type="button" aria-label="Swap the two units">
+      <svg class="swap-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 20V5M7 5 3.5 8.5M7 5l3.5 3.5M17 4v15M17 19l-3.5-3.5M17 19l3.5-3.5"/>
+      </svg>
+    </button>
+  </div>
+  <div class="keypad" id="keypad">
+    <button data-key="clear" class="keypad__key keypad__key--clear" aria-label="Clear">C</button>
+    <button data-key="(" class="keypad__key keypad__key--paren">(</button>
+    <button data-key=")" class="keypad__key keypad__key--paren">)</button>
+    <button data-key="÷" class="keypad__key keypad__key--operator">÷</button>
+    <button class="keypad__key" data-key="7">7</button>
+    <button class="keypad__key" data-key="8">8</button>
+    <button class="keypad__key" data-key="9">9</button>
+    <button data-key="×" class="keypad__key keypad__key--operator">×</button>
+    <button class="keypad__key" data-key="4">4</button>
+    <button class="keypad__key" data-key="5">5</button>
+    <button class="keypad__key" data-key="6">6</button>
+    <button data-key="−" class="keypad__key keypad__key--operator">−</button>
+    <button class="keypad__key" data-key="1">1</button>
+    <button class="keypad__key" data-key="2">2</button>
+    <button class="keypad__key" data-key="3">3</button>
+    <button data-key="+" class="keypad__key keypad__key--operator">+</button>
+    <button class="keypad__key" data-key="0">0</button>
+    <button class="keypad__key" data-key=".">.</button>
+    <button data-key="backspace" class="keypad__key keypad__key--delete" aria-label="Backspace">⌫</button>
+    <button data-key="equals" class="keypad__key keypad__key--equals" aria-label="Equals">=</button>
+  </div>
 </main>
 </body>
 </html>
